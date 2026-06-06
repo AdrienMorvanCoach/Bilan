@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bilan de départ — Coaching à distance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --orange: #FF6B00;
+    --orange-light: #FFF0E6;
+    --orange-dark: #CC5500;
+    --black: #111111;
+    --gray-900: #1A1A1A;
+    --gray-700: #3D3D3D;
+    --gray-500: #777777;
+    --gray-300: #CCCCCC;
+    --gray-100: #F4F4F2;
+    --white: #FFFFFF;
+    --radius: 14px;
+    --radius-sm: 8px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--gray-100);
+    color: var(--black);
+    min-height: 100vh;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* HEADER */
+  .site-header {
+    background: var(--black);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .site-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+  .logo-mark {
+    width: 32px;
+    height: 32px;
+    background: var(--orange);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'DM Serif Display', serif;
+    font-size: 18px;
+    color: white;
+  }
+  .logo-name {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: white;
+    letter-spacing: 0.02em;
+  }
+  .header-step {
+    font-size: 12px;
+    color: var(--gray-500);
+    font-weight: 300;
+  }
+
+  /* PROGRESS */
+  .progress-rail {
+    height: 3px;
+    background: var(--gray-300);
+    position: sticky;
+    top: 60px;
+    z-index: 99;
+  }
+  .progress-fill {
+    height: 3px;
+    background: var(--orange);
+    transition: width 0.5s cubic-bezier(.4,0,.2,1);
+  }
+
+  /* LAYOUT */
+  .container {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 4rem;
+  }
+
+  /* STEP INTRO */
+  .step-intro {
+    margin-bottom: 2rem;
+    animation: fadeUp .35s ease both;
+  }
+  .step-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    color: var(--orange);
+    margin-bottom: 8px;
+  }
+  .step-tag::before {
+    content: '';
+    display: inline-block;
+    width: 16px;
+    height: 2px;
+    background: var(--orange);
+    border-radius: 1px;
+  }
+  .step-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px;
+    line-height: 1.2;
+    color: var(--black);
+    margin-bottom: 6px;
+  }
+  .step-desc {
+    font-size: 14px;
+    color: var(--gray-500);
+    font-weight: 300;
+    line-height: 1.6;
+  }
+
+  /* CARDS */
+  .card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    border: 1px solid rgba(0,0,0,.06);
+    animation: fadeUp .4s ease both;
+  }
+  .card + .card { animation-delay: .05s; }
+  .card-label {
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    color: var(--gray-500);
+    margin-bottom: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .card-label svg { width:14px;height:14px;stroke:var(--orange);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round; }
+
+  /* FIELDS */
+  .field { margin-bottom: 1.1rem; }
+  .field:last-child { margin-bottom: 0; }
+  .field > label {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--gray-700);
+    margin-bottom: 8px;
+  }
+  .sub-label {
+    font-size: 12px;
+    font-weight: 300;
+    color: var(--gray-500);
+    display: block;
+    margin-top: -5px;
+    margin-bottom: 8px;
+  }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+
+  input[type=text],
+  input[type=email],
+  input[type=number],
+  input[type=tel],
+  textarea {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1.5px solid var(--gray-300);
+    border-radius: var(--radius-sm);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--black);
+    background: var(--gray-100);
+    transition: border-color .2s, background .2s;
+    outline: none;
+  }
+  input:focus, textarea:focus {
+    border-color: var(--orange);
+    background: var(--white);
+  }
+  textarea { resize: vertical; min-height: 80px; }
+
+  /* CHIPS */
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    padding: 8px 15px;
+    border: 1.5px solid var(--gray-300);
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 400;
+    cursor: pointer;
+    color: var(--gray-700);
+    background: var(--white);
+    transition: all .18s;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .chip:hover { border-color: var(--orange); color: var(--orange); }
+  .chip.on {
+    background: var(--orange);
+    border-color: var(--orange);
+    color: white;
+    font-weight: 500;
+  }
+
+  /* SCALE */
+  .scale-wrap { display: flex; align-items: center; gap: 14px; }
+  .scale-wrap input[type=range] {
+    -webkit-appearance: none;
+    flex: 1;
+    height: 4px;
+    background: var(--gray-300);
+    border-radius: 2px;
+    outline: none;
+    border: none;
+    padding: 0;
+  }
+  .scale-wrap input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--orange);
+    cursor: pointer;
+    border: 3px solid white;
+    box-shadow: 0 0 0 1.5px var(--orange);
+  }
+  .scale-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    color: var(--orange);
+    min-width: 28px;
+    text-align: center;
+  }
+  .scale-labels { display: flex; justify-content: space-between; font-size: 11px; color: var(--gray-500); margin-top: 5px; }
+
+  /* CONDITIONAL */
+  .cond { display: none; margin-top: 12px; padding-left: 14px; border-left: 2px solid var(--gray-300); }
+  .cond.show { display: block; animation: fadeUp .25s ease; }
+
+  /* NAVIGATION */
+  .nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 2rem;
+    gap: 12px;
+  }
+  .btn-back {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 11px 20px;
+    border: 1.5px solid var(--gray-300);
+    border-radius: 30px;
+    background: transparent;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    color: var(--gray-700);
+    transition: all .2s;
+  }
+  .btn-back:hover { border-color: var(--gray-700); color: var(--black); }
+  .btn-next {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 28px;
+    border: none;
+    border-radius: 30px;
+    background: var(--orange);
+    color: white;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background .2s, transform .15s;
+  }
+  .btn-next:hover { background: var(--orange-dark); transform: translateY(-1px); }
+  .btn-next:active { transform: translateY(0); }
+  .btn-next svg, .btn-back svg { width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round; }
+
+  /* STEP DOTS */
+  .step-dots {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+  .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--gray-300);
+    transition: all .3s;
+  }
+  .dot.done { background: var(--orange); opacity: .4; }
+  .dot.active { background: var(--orange); width: 20px; border-radius: 3px; }
+
+  /* RECAP */
+  .recap-section { margin-bottom: 1.5rem; }
+  .recap-section-title {
+    font-size: 10px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    color: var(--gray-500);
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--gray-300);
+    margin-bottom: 10px;
+  }
+  .recap-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 5px 0;
+    font-size: 13.5px;
+    gap: 16px;
+  }
+  .recap-row span:first-child { color: var(--gray-500); flex-shrink: 0; }
+  .recap-row span:last-child { color: var(--black); font-weight: 500; text-align: right; }
+
+  /* ACTION BUTTONS */
+  .action-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 1.5rem; }
+  .btn-mail {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 13px 26px;
+    border: none;
+    border-radius: 30px;
+    background: var(--orange);
+    color: white;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background .2s, transform .15s;
+  }
+  .btn-mail:hover { background: var(--orange-dark); transform: translateY(-1px); }
+  .btn-mail svg { width:16px;height:16px;stroke:white;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round; }
+  .btn-csv {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 22px;
+    border: 1.5px solid var(--gray-300);
+    border-radius: 30px;
+    background: transparent;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    color: var(--gray-700);
+    transition: all .2s;
+  }
+  .btn-csv:hover { border-color: var(--gray-700); color: var(--black); }
+  .btn-csv svg { width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round; }
+  .btn-edit {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 22px;
+    border: 1.5px solid var(--gray-300);
+    border-radius: 30px;
+    background: transparent;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    cursor: pointer;
+    color: var(--gray-500);
+    transition: all .2s;
+  }
+  .btn-edit:hover { border-color: var(--gray-500); color: var(--gray-700); }
+  .btn-edit svg { width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round; }
+
+  /* DISCLAIMER */
+  .disclaimer {
+    margin-top: 1.5rem;
+    padding: 1rem 1.25rem;
+    background: var(--gray-100);
+    border-radius: var(--radius-sm);
+    font-size: 12px;
+    color: var(--gray-500);
+    line-height: 1.6;
+    border: 1px solid rgba(0,0,0,.06);
+  }
+  .disclaimer strong { color: var(--gray-700); }
+
+  /* SUCCESS */
+  .success-screen {
+    text-align: center;
+    padding: 3rem 1rem;
+    animation: fadeUp .4s ease;
+  }
+  .success-icon {
+    width: 64px;
+    height: 64px;
+    background: #EDFAF3;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+  }
+  .success-icon svg { width:28px;height:28px;stroke:#1B9E5E;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round; }
+  .success-screen h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 26px;
+    margin-bottom: 10px;
+  }
+  .success-screen p { font-size: 14px; color: var(--gray-500); max-width: 380px; margin: 0 auto; }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 500px) {
+    .grid2, .grid3 { grid-template-columns: 1fr; }
+    .step-title { font-size: 22px; }
+    .container { padding: 1.5rem 1rem 3rem; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <a class="site-logo" href="#">
+    <div class="logo-mark">A</div>
+    <span class="logo-name">Coaching à distance</span>
+  </a>
+  <span class="header-step" id="header-step">Étape 1 / 6</span>
+</header>
+<div class="progress-rail"><div class="progress-fill" id="prog" style="width:16.6%"></div></div>
+
+<div class="container">
+  <div id="root"></div>
+</div>
+
+<script>
+const D = {};
+const STEPS = ["Profil","Physique","Entraînement","Récupération","Alimentation","Objectifs"];
+const DESCS = [
+  "Quelques informations pour apprendre à te connaître et cadrer notre collaboration.",
+  "Tes données physiques et ton état de santé actuel — indispensables pour personnaliser ton programme.",
+  "Ton historique sportif, tes habitudes d'entraînement et ce que tu as à disposition.",
+  "Sommeil, stress, énergie — des variables clés pour bien calibrer l'intensité de ton coaching.",
+  "Tes habitudes alimentaires actuelles pour adapter mes recommandations nutrition.",
+  "Tes objectifs, tes freins et ce que tu attends concrètement de ce coaching."
+];
+
+const svg = {
+  user: `<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>`,
+  laptop: `<svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M0 20h24"/></svg>`,
+  measure: `<svg viewBox="0 0 24 24"><path d="M3 3l18 18M9 3H3v6M3 9l4-4M15 21h6v-6M15 21l4-4"/></svg>`,
+  heart: `<svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>`,
+  barbell: `<svg viewBox="0 0 24 24"><path d="M6 5v14M18 5v14M2 8h4M18 8h4M2 16h4M18 16h4M6 12h12"/></svg>`,
+  history: `<svg viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-4"/></svg>`,
+  moon: `<svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>`,
+  brain: `<svg viewBox="0 0 24 24"><path d="M9.5 2a4 4 0 0 1 5 3.9M14.5 2a4 4 0 0 0-5 3.9M12 6v12M5 12a4 4 0 0 1 7-2.6M19 12a4 4 0 0 0-7-2.6M3 17a4 4 0 0 0 6.5 1.5M21 17a4 4 0 0 1-6.5 1.5"/></svg>`,
+  salad: `<svg viewBox="0 0 24 24"><path d="M12 22a8 8 0 0 0 8-8H4a8 8 0 0 0 8 8z"/><path d="M12 14c0-4-2.5-7-6-8M12 14c0-4 2.5-7 6-8M12 14V2"/></svg>`,
+  target: `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>`,
+
+  mail: `<svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>`,
+  download: `<svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>`,
+  edit: `<svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>`,
+  arrowR: `<svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>`,
+  arrowL: `<svg viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>`,
+};
+
+function chip(key, opts, multi) {
+  return `<div class="chips">${opts.map(o => {
+    const on = D[key] && (multi ? D[key].includes(o) : D[key] === o) ? ' on' : '';
+    return `<span class="chip${on}" onclick="pick(this,'${key}','${o.replace(/\\/g,'\\\\').replace(/'/g,"\\'")}',${multi})">${o}</span>`;
+  }).join('')}</div>`;
+}
+
+function pick(el, key, val, multi) {
+  if (multi) {
+    if (!D[key]) D[key] = [];
+    if (D[key].includes(val)) { D[key] = D[key].filter(v => v !== val); el.classList.remove('on'); }
+    else { D[key].push(val); el.classList.add('on'); }
+  } else {
+    D[key] = val;
+    el.closest('.chips').querySelectorAll('.chip').forEach(c => c.classList.remove('on'));
+    el.classList.add('on');
+  }
+  document.querySelectorAll(`.cond[data-key="${key}"]`).forEach(c => {
+    const show = c.dataset.when.split('|').some(w => multi ? (D[key]||[]).includes(w) : D[key] === w);
+    c.classList.toggle('show', show);
+  });
+}
+
+function inp(key, ph, type = 'text') {
+  return `<input type="${type}" placeholder="${ph}" value="${D[key] || ''}" oninput="D['${key}']=this.value">`;
+}
+function ta(key, ph) {
+  return `<textarea placeholder="${ph}" oninput="D['${key}']=this.value">${D[key] || ''}</textarea>`;
+}
+function scale(key, min, max, def, lo, hi) {
+  const v = D[key] !== undefined ? D[key] : def;
+  return `<div class="scale-wrap">
+    <input type="range" min="${min}" max="${max}" step="1" value="${v}"
+      oninput="D['${key}']=+this.value;document.getElementById('sv-${key}').textContent=this.value">
+    <span class="scale-num" id="sv-${key}">${v}</span>
+  </div>
+  <div class="scale-labels"><span>${lo}</span><span>${hi}</span></div>`;
+}
+
+const pages = [
+  () => `
+    <div class="card">
+      <div class="card-label">${svg.user} Identité</div>
+      <div class="grid2">
+        <div class="field"><label>Prénom et nom</label>${inp('nom','Marie Dupont')}</div>
+        <div class="field"><label>Email</label>${inp('email','marie@email.com','email')}</div>
+      </div>
+      <div class="grid2">
+        <div class="field"><label>Téléphone</label>${inp('tel','+33 6 00 00 00 00','tel')}</div>
+        <div class="field"><label>Fuseau horaire / pays</label>${inp('timezone','France — GMT+1')}</div>
+      </div>
+      <div class="grid3">
+        <div class="field"><label>Âge</label>${inp('age','32','number')}</div>
+        <div class="field"><label>Ville</label>${inp('ville','Paris')}</div>
+        <div class="field"><label>Profession</label>${inp('metier','Cadre')}</div>
+      </div>
+      <div class="field"><label>Genre</label>${chip('genre',['Homme','Femme'],false)}</div>
+    </div>
+    <div class="card">
+      <div class="card-label">${svg.laptop} Suivi à distance</div>
+      <div class="field"><label>Canal préféré pour communiquer avec ton coach</label>
+        ${chip('canal',['WhatsApp','Email','Application dédiée','Appel vidéo','SMS'],false)}
+      </div>
+      <div class="field"><label>Peux-tu filmer tes séances pour des retours techniques ?</label>
+        ${chip('video',['Oui, facilement','Oui, parfois','Non, pas de setup vidéo'],false)}
+      </div>
+      <div class="field"><label>Expérience de coaching</label>
+        ${chip('suivi_actuel',["Aucun suivi en cours","J'ai déjà eu un coach à distance","J'ai eu un coach en présentiel","Je me débrouillais seul·e"],false)}
+      </div>
+    </div>`,
+
+  () => `
+    <div class="card">
+      <div class="card-label">${svg.measure} Mensurations</div>
+      <span class="sub-label">Ces mesures permettent de personnaliser ton programme dès le départ.</span>
+      <div class="grid3">
+        <div class="field"><label>Poids (kg)</label>${inp('poids','72','number')}</div>
+        <div class="field"><label>Taille (cm)</label>${inp('taille','170','number')}</div>
+        <div class="field"><label>Âge</label>${inp('age2','32','number')}</div>
+      </div>
+      <div class="grid2">
+        <div class="field"><label>Tour de taille (cm)<span class="sub-label" style="margin:2px 0 0">à hauteur du nombril</span></label>${inp('tour_taille','80','number')}</div>
+        <div class="field"><label>Tour de hanches (cm)<span class="sub-label" style="margin:2px 0 0">partie la plus large</span></label>${inp('tour_hanches','95','number')}</div>
+      </div>
+      <div class="field"><label>Activité physique globale au quotidien</label>
+        ${chip('activite_globale',['Très sédentaire (bureau toute la journée)',"Peu actif·ve (quelques déplacements)","Modérément actif·ve (marche régulière)","Très actif·ve (travail physique ou sport quotidien)"],false)}
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-label">${svg.heart} Santé & contre-indications</div>
+      <div class="field"><label>As-tu une pathologie ou une blessure en cours ?</label>
+        ${chip('patho',['Non, rien de particulier','Douleurs articulaires (dos, genoux, épaules...)','Pathologie cardiovasculaire','Pathologie métabolique (diabète, thyroïde...)','Autre'],false)}
+        <div class="cond show" data-key="patho" data-when="Douleurs articulaires (dos, genoux, épaules...)|Pathologie cardiovasculaire|Pathologie métabolique (diabète, thyroïde...)|Autre">
+          <div class="field" style="margin-top:10px"><label>Précise :</label>${ta('patho_detail','Localisation, ancienneté, validé par un médecin ?')}</div>
+        </div>
+      </div>
+      <div class="field"><label>As-tu des contre-indications à certains exercices ?</label>
+        ${chip('ci',['Non','Oui'],false)}
+        <div class="cond" data-key="ci" data-when="Oui">
+          <div class="field" style="margin-top:10px">${ta('ci_detail',"Ex : pas de port de charge lourd, pas d'impact...")}</div>
+        </div>
+      </div>
+      <div class="field"><label>Suis-tu un traitement médical qui pourrait impacter l'entraînement ?</label>
+        ${chip('traitement',['Non','Oui'],false)}
+        <div class="cond" data-key="traitement" data-when="Oui">
+          <div class="field" style="margin-top:10px">${inp('traitement_detail','Lequel ?')}</div>
+        </div>
+      </div>
+    </div>`,
+
+  () => `
+    <div class="card">
+      <div class="card-label">${svg.barbell} Profil d'entraînement</div>
+      <div class="field"><label>Ton niveau actuel</label>
+        ${chip('niveau',["Débutant — moins d'1 an de pratique régulière","Intermédiaire — 1 à 3 ans","Avancé — 3 ans et plus"],false)}
+      </div>
+      <div class="field"><label>Disciplines pratiquées ou souhaitées <span style="font-weight:300;color:#777;font-size:12px">(plusieurs possibles)</span></label>
+        ${chip('disciplines',['Musculation / hypertrophie','CrossFit / HIIT','Course à pied','Natation','Sport collectif','Vélo / cycling','Yoga / mobilité'],true)}
+      </div>
+      <div class="field"><label>Où t'entraînes-tu ?</label>
+        ${chip('lieu',['Salle de sport','À domicile','En extérieur','Mixte'],false)}
+        <div class="cond show" data-key="lieu" data-when="À domicile|Mixte">
+          <div class="field" style="margin-top:10px"><label>Équipement disponible à la maison <span style="font-weight:300;color:#777;font-size:12px">(plusieurs possibles)</span></label>
+            ${chip('equip',['Haltères ajustables','Barre + disques','Anneaux / barre de traction','Banc','Élastiques','Machine cardio',"Rien pour l'instant"],true)}
+          </div>
+        </div>
+      </div>
+      <div class="field"><label>Fréquence d'entraînement actuelle</label>
+        ${chip('freq_sport',["Je ne m'entraîne pas","1 à 2 fois/sem","3 fois/sem","4 fois/sem","5 fois et plus/sem"],false)}
+      </div>
+      <div class="field"><label>Durée idéale par séance</label>
+        ${chip('duree_seance',['30 min','45 min','1h','1h15','1h30 et plus'],false)}
+      </div>
+      <div class="field"><label>Quand t'entraînes-tu généralement ? <span style="font-weight:300;color:#777;font-size:12px">(plusieurs possibles)</span></label>
+        ${chip('moment_sport',['Matin avant le travail','Midi','Après le travail / soir','Week-end'],true)}
+      </div>
+      <div class="field"><label>Outil de suivi de tes entraînements</label>
+        ${chip('tracking',['Aucun','Journal papier','Application mobile (Hevy, Strong...)','Montre connectée','Feuille de calcul'],false)}
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-label">${svg.history} Historique sportif</div>
+      <div class="field"><label>Sports pratiqués régulièrement dans le passé</label>
+        ${ta('sport_passe','Ex : football pendant 8 ans, musculation il y a 2 ans...')}
+      </div>
+      <div class="field"><label>As-tu déjà été suivi par un coach ?</label>
+        ${chip('coach_passe',['Non jamais','Oui, en présentiel','Oui, à distance'],false)}
+        <div class="cond" data-key="coach_passe" data-when="Oui, en présentiel|Oui, à distance">
+          <div class="field" style="margin-top:10px"><label>Qu'est-ce qui a bien / moins bien fonctionné ?</label>
+            ${ta('coach_retour',"Ex : j'ai progressé mais abandonné car manque de suivi...")}</div>
+        </div>
+      </div>
+    </div>`,
+
+  () => `
+    <div class="card">
+      <div class="card-label">${svg.moon} Sommeil</div>
+      <div class="field"><label>Heures de sommeil en moyenne par nuit</label>
+        ${chip('sommeil',['Moins de 5h','5-6h','6-7h','7-8h','Plus de 8h'],false)}
+      </div>
+      <div class="field"><label>Qualité du sommeil</label>
+        ${chip('sommeil_qualite',['Mauvaise — fatigue au réveil','Moyenne — parfois fatigué·e','Bonne — sommeil réparateur'],false)}
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-label">${svg.brain} Stress & énergie</div>
+      <div class="field"><label>Niveau de stress chronique</label>
+        <div style="margin-top:6px">${scale('stress',1,10,5,'Très bas','Très élevé')}</div>
+      </div>
+      <div class="field"><label>Énergie moyenne dans la journée</label>
+        <div style="margin-top:6px">${scale('energie',1,10,6,"Épuisé·e","Plein·e d'énergie")}</div>
+      </div>
+      <div class="field"><label>Signes de récupération difficile ? <span style="font-weight:300;color:#777;font-size:12px">(plusieurs possibles)</span></label>
+        ${chip('recup',['Non, je récupère bien','Courbatures prolongées (+72h)',"Manque de motivation à l'entraînement",'Fatigues récurrentes','Troubles du sommeil fréquents'],true)}
+      </div>
+    </div>`,
+
+  () => `
+    <div class="card">
+      <div class="card-label">${svg.salad} Habitudes alimentaires</div>
+      <div class="field"><label>Nombre de repas par jour</label>
+        ${chip('nb_repas',['1 repas','2 repas','3 repas','4 repas et plus'],false)}
+      </div>
+      <div class="field"><label>Qualité de ton alimentation en ce moment</label>
+        ${chip('alim_qualite',['Très déséquilibrée','Plutôt déséquilibrée','Correcte mais perfectible','Plutôt équilibrée','Très équilibrée'],false)}
+      </div>
+      <div class="field"><label>Manges-tu autour de l'entraînement ?</label>
+        ${chip('alim_peri',['Non, jamais','Parfois','Oui, avant','Oui, après','Oui, avant et après'],false)}
+      </div>
+      <div class="field"><label>Compléments alimentaires actuels <span style="font-weight:300;color:#777;font-size:12px">(plusieurs possibles)</span></label>
+        ${chip('complements',['Aucun','Protéines en poudre','Créatine','Vitamines / minéraux','BCAA'],true)}
+      </div>
+      <div class="field"><label>Restrictions ou préférences alimentaires <span style="font-weight:300;color:#777;font-size:12px">(plusieurs possibles)</span></label>
+        ${chip('restrictions',['Aucune','Végétarien·ne','Végétalien·ne / vegan','Sans gluten','Sans lactose','Halal','Kasher'],true)}
+      </div>
+      <div class="field"><label>As-tu déjà suivi un protocole nutritionnel ?</label>
+        ${chip('regime',['Non','Oui'],false)}
+        <div class="cond" data-key="regime" data-when="Oui">
+          <div class="field" style="margin-top:10px">${ta('regime_detail','Lequel ? Résultat ? Pourquoi arrêté ?')}</div>
+        </div>
+      </div>
+    </div>`,
+
+  () => `
+    <div class="card">
+      <div class="card-label">${svg.target} Objectifs</div>
+      <div class="field"><label>Ce que tu veux atteindre en priorité</label>
+        ${chip('objectif',['Perdre de la masse grasse','Prendre du muscle','Améliorer mes performances sportives',"Retrouver de l'énergie et me sentir mieux",'Me remettre en forme après une longue pause'],false)}
+      </div>
+      <div class="field"><label>D'ici combien de temps veux-tu voir des résultats significatifs ?</label>
+        ${chip('delai',['1 à 2 mois','3 mois','6 mois','1 an et plus'],false)}
+      </div>
+      <div class="field"><label>Ce qui t'a empêché d'y arriver jusqu'ici <span style="font-weight:300;color:#777;font-size:12px">(plusieurs possibles)</span></label>
+        ${chip('freins',['Manque de temps','Manque de méthode','Manque de motivation','Blessures récurrentes','Nutrition non maîtrisée',"Je n'ai jamais vraiment essayé"],true)}
+      </div>
+      <div class="field"><label>Freins prévisibles dans les prochains mois <span style="font-weight:300;color:#777;font-size:12px">(plusieurs possibles)</span></label>
+        ${chip('freins_futurs',['Voyages professionnels fréquents','Période de stress intense','Contraintes familiales','Accès à une salle incertain','Aucun frein anticipé'],true)}
+      </div>
+      <div class="field"><label>Niveau de motivation à changer maintenant</label>
+        <div style="margin-top:6px">${scale('motivation',1,10,7,"Pas vraiment prêt·e","Totalement déterminé·e")}</div>
+      </div>
+      <div class="field"><label>Ce que tu attends concrètement de ce coaching à distance</label>
+        ${ta('attentes','Ex : programme structuré chaque semaine, feedback vidéo, flexibilité si déplacement...')}
+      </div>
+    </div>
+    <div class="disclaimer">
+      <strong>Données & confidentialité.</strong> Les informations partagées sont utilisées uniquement dans le cadre de ton accompagnement personnalisé et ne sont pas transmises à des tiers. Ce bilan ne remplace pas un avis médical — consulte ton médecin avant de démarrer un programme intensif si tu as une pathologie.
+    </div>`
+];
+
+const LABELS = {
+  nom:'Nom', email:'Email', tel:'Téléphone', timezone:'Fuseau horaire', age:'Âge', ville:'Ville', metier:'Profession', genre:'Genre',
+  canal:'Canal de communication', video:'Retours vidéo', suivi_actuel:'Expérience coaching',
+  poids:'Poids (kg)', taille:'Taille (cm)', tour_taille:'Tour de taille (cm)', tour_hanches:'Tour de hanches (cm)', activite_globale:'Activité quotidienne',
+  patho:'Santé / blessure', patho_detail:'Détail santé', ci:'Contre-indications', ci_detail:'Détail CI', traitement:'Traitement médical', traitement_detail:'Détail traitement',
+  niveau:'Niveau sportif', disciplines:'Disciplines', lieu:'Lieu entraînement', equip:'Équipement home',
+  freq_sport:'Fréquence actuelle', duree_seance:'Durée séance', moment_sport:'Créneaux', tracking:'Outil de suivi',
+  sport_passe:'Sports passés', coach_passe:'Coaching passé', coach_retour:'Retour coaching',
+  sommeil:'Durée sommeil', sommeil_qualite:'Qualité sommeil', stress:'Stress /10', energie:'Énergie /10', recup:'Récupération',
+  nb_repas:'Repas/jour', alim_qualite:'Qualité alimentation', alim_peri:'Nutrition péri-workout',
+  complements:'Compléments', restrictions:'Restrictions alimentaires', regime:'Protocole nutritionnel passé', regime_detail:'Détail protocole',
+  objectif:'Objectif principal', delai:'Délai visé', freins:'Freins passés', freins_futurs:'Freins à venir', motivation:'Motivation /10', attentes:'Attentes coaching'
+};
+
+const SECTIONS = [
+  { label:'Profil & suivi à distance', keys:['nom','email','tel','timezone','age','ville','metier','genre','canal','video','suivi_actuel'] },
+  { label:'Données physiques & santé', keys:['poids','taille','tour_taille','tour_hanches','activite_globale','patho','patho_detail','ci','ci_detail','traitement','traitement_detail'] },
+  { label:'Entraînement', keys:['niveau','disciplines','lieu','equip','freq_sport','duree_seance','moment_sport','tracking','sport_passe','coach_passe','coach_retour'] },
+  { label:'Récupération', keys:['sommeil','sommeil_qualite','stress','energie','recup'] },
+  { label:'Alimentation', keys:['nb_repas','alim_qualite','alim_peri','complements','restrictions','regime','regime_detail'] },
+  { label:'Objectifs', keys:['objectif','delai','freins','freins_futurs','motivation','attentes'] }
+];
+
+let cur = 0;
+const TOTAL = pages.length;
+
+function render() {
+  const pct = ((cur + 1) / (TOTAL + 1) * 100).toFixed(0);
+  document.getElementById('prog').style.width = pct + '%';
+  document.getElementById('header-step').textContent = cur < TOTAL ? `Étape ${cur+1} / ${TOTAL}` : 'Récapitulatif';
+
+  const root = document.getElementById('root');
+
+  if (cur < TOTAL) {
+    const dots = STEPS.map((_,i) => `<div class="dot${i<cur?' done':i===cur?' active':''}"></div>`).join('');
+    let html = `
+      <div class="step-intro">
+        <div class="step-tag">${STEPS[cur]}</div>
+        <h1 class="step-title">${stepTitle(cur)}</h1>
+        <p class="step-desc">${DESCS[cur]}</p>
+      </div>
+      ${pages[cur]()}
+      <div class="nav">
+        ${cur > 0
+          ? `<button class="btn-back" onclick="go(-1)">${svg.arrowL} Précédent</button>`
+          : `<span></span>`}
+        <div class="step-dots">${dots}</div>
+        <button class="btn-next" onclick="go(1)">${cur === TOTAL-1 ? 'Récapitulatif' : 'Continuer'} ${svg.arrowR}</button>
+      </div>`;
+    root.innerHTML = html;
+  } else {
+    showRecap(root);
+  }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function stepTitle(i) {
+  return ['Parle-moi de toi','Ton physique & ta santé','Ton entraînement','Ta récupération','Ton alimentation','Tes objectifs'][i];
+}
+
+function go(d) {
+  cur = Math.max(0, Math.min(TOTAL, cur + d));
+  render();
+}
+
+function buildBody() {
+  let body = `BILAN DE DÉPART — COACHING À DISTANCE\n`;
+  body += `Date : ${new Date().toLocaleDateString('fr-FR')}\n`;
+  body += `${'─'.repeat(50)}\n\n`;
+  SECTIONS.forEach(s => {
+    const rows = s.keys.filter(k => D[k] && (Array.isArray(D[k]) ? D[k].length : String(D[k]).trim()));
+    if (!rows.length) return;
+    body += `${s.label.toUpperCase()}\n${'─'.repeat(30)}\n`;
+    rows.forEach(k => {
+      const v = Array.isArray(D[k]) ? D[k].join(', ') : D[k];
+      body += `${LABELS[k] || k} : ${v}\n`;
+    });
+    body += '\n';
+  });
+  return body;
+}
+
+function sendMail() {
+  const name = D.nom || 'un·e nouveau·elle client·e';
+  const subject = encodeURIComponent(`Bilan de départ — ${name}`);
+  const body = encodeURIComponent(buildBody());
+  window.location.href = `mailto:morvan.coaching@gmail.com?subject=${subject}&body=${body}`;
+}
+
+function exportCSV() {
+  const keys = Object.keys(D).filter(k => D[k] !== undefined && D[k] !== '' && (Array.isArray(D[k]) ? D[k].length : true));
+  const headers = keys.map(k => LABELS[k] || k);
+  const vals = keys.map(k => Array.isArray(D[k]) ? D[k].join('|') : D[k]);
+  const csv = [headers.join(','), vals.map(v => `"${String(v).replace(/"/g,'""')}"`).join(',')].join('\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8' }));
+  a.download = `bilan_coaching_${(D.nom || 'client').replace(/\s+/g,'_').toLowerCase()}.csv`;
+  a.click();
+}
+
+function showRecap(root) {
+  let html = `<div class="step-intro">
+    <div class="step-tag">Récapitulatif</div>
+    <h1 class="step-title">Tout est prêt.</h1>
+    <p class="step-desc">Vérifie tes réponses puis envoie ton bilan — je reviendrai vers toi rapidement.</p>
+  </div>`;
+
+  SECTIONS.forEach(s => {
+    const rows = s.keys.filter(k => D[k] && (Array.isArray(D[k]) ? D[k].length : String(D[k]).trim()));
+    if (!rows.length) return;
+    html += `<div class="card"><div class="recap-section">
+      <div class="recap-section-title">${s.label}</div>`;
+    rows.forEach(k => {
+      const v = Array.isArray(D[k]) ? D[k].join(', ') : D[k];
+      html += `<div class="recap-row"><span>${LABELS[k]||k}</span><span>${v}</span></div>`;
+    });
+    html += `</div></div>`;
+  });
+
+  html += `<div class="action-row">
+    <button class="btn-mail" onclick="sendMail()">${svg.mail} Envoyer mon bilan par mail</button>
+    <button class="btn-csv" onclick="exportCSV()">${svg.download} Télécharger CSV</button>
+    <button class="btn-edit" onclick="go(-1)">${svg.edit} Modifier</button>
+  </div>
+  <div class="disclaimer">
+    <strong>Comment ça marche ?</strong> Un clic sur "Envoyer mon bilan" ouvrira ton application mail avec toutes tes réponses pré-remplies à destination de <strong>morvan.coaching@gmail.com</strong>. Il te suffira d'appuyer sur Envoyer.
+  </div>`;
+
+  root.innerHTML = html;
+}
+
+render();
+</script>
+</body>
+</html>
